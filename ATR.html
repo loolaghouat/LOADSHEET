@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style></head><body><title>حاسبة التوازن ATR 72-600</title>
+<meta name="claude:search" content="ATR 72-600 load and trim sheet practice form in English. Enter passenger counts and cargo; weights, index, %MAC and pitch trim are calculated. Training aid, not an official document.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: page 1 loadsheet, page 2 balance chart; single light paper look */
+:root{--desk:#d9dde2;--paper:#fff;--ink:#111;--grid:#333;--shade:#d6d6d6;--type:#fff3a3;--bad:#b00020;--ok:#11663a;--pen:#0b4fb3}
+body{background:var(--desk);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:14px}
+.wrap{direction:ltr;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar,.scroll{max-width:1010px;margin:0 auto}.bar{background:var(--paper);border:1px solid var(--grid);padding:10px;margin-bottom:10px}.bar>div{margin-top:6px}
+.scroll{overflow-x:auto}.page{width:980px;box-sizing:border-box;background:var(--paper);border:1px solid var(--grid);padding:14px;margin-bottom:16px;display:flex;flex-direction:column;gap:12px}
+h1{font-size:23px;margin:0}.cap{border:2px solid var(--grid);border-bottom:0;text-align:center;font-weight:700;padding:2px;text-transform:uppercase}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.train{border:2px dashed var(--bad);color:var(--bad);font-weight:700;padding:5px 10px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{border:1px solid var(--grid);padding:1px 5px;height:32px}th{font-size:12px;text-align:center}td.sh{background:var(--shade)}
+input{width:100%;box-sizing:border-box;border:0;background:var(--type);color:var(--ink);font:700 16px "Courier New",monospace;text-align:center;height:24px;padding:0}
+select{appearance:none;width:100%;border:0;background:var(--type);color:var(--ink);font:700 16px "Courier New",monospace;text-align:center;text-align-last:center;height:24px;padding:0;cursor:pointer}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--pen)}
+output{display:block;text-align:center;font:700 16px "Courier New",monospace;color:var(--pen);white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.two>div{min-width:0;display:flex;flex-direction:column;gap:10px}
+button{font:700 13px Arial;background:var(--pen);color:var(--paper);border:0;padding:7px 12px;cursor:pointer}.bar input{width:80px;border:1px solid var(--grid)}
+#status{font-weight:700}#status.ok{color:var(--ok)}#status.bad{color:var(--bad)}
+.bal{display:grid;grid-template-columns:260px 1fr;align-items:start}.bal>div{min-width:0;display:flex;flex-direction:column;gap:12px}.zt th{height:22px;padding-block:0}.zt td{height:30px;padding-block:0}
+svg{display:block;width:100%;height:auto}svg text{font:12px Arial;fill:var(--ink)}
+@page{size:A4 portrait;margin:6mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:var(--paper)}.wrap{padding:0}.bar,details{display:none!important}.scroll{overflow:visible;max-width:none}
+.page{zoom:.73;margin:0 auto;border:0;padding:2px}.page+.page{break-before:page}input,select{background:transparent}
+body.only1 .page:nth-of-type(2),body.only2 .page:nth-of-type(1){display:none}body.only2 .page+.page{break-before:auto}}
+</style>
+<div class="wrap">
+<div class="bar"><b>YELLOW = you type. BLUE = calculated.</b> Example values come from your ATR sheet.
+<div>Seat by passenger count: passengers <input type="number" step="any" id="np" value="25" aria-label="np"> target TOW %MAC <input type="number" step="any" id="tg" value="25" aria-label="tg"> <button id="opt">SEAT PASSENGERS</button> <button id="clr">CLEAR FLIGHT</button> <span id="om" aria-live="polite"></span></div>
+<div>Each A/C REG keeps its own form on this device. <span id="sm"></span></div>
+<div><button data-p="only1">PRINT / PDF · PAGE 1</button> <button data-p="only2">PRINT / PDF · PAGE 2</button> <button data-p="">PRINT / PDF · BOTH PAGES</button></div>
+<div id="status" aria-live="polite"></div></div>
+<div class="scroll">
+
+<div class="page">
+<div class="top"><div class="train">TRAINING ONLY · NOT FOR FLIGHT</div><div style="text-align:right"><h1>LOADSHEET · ATR 72-600</h1>DEVIS DE POIDS · All weights in kilograms</div></div>
+<table><tr><th>ADDRESS</th><th>ORIGIN</th><th>FLIGHT</th><th>A/C REG.</th><th>VERSION</th><th>CREW</th><th>DATE</th></tr><tr><td><input id="adr" value="DAAG" aria-label="adr"></td><td><input id="org" value="DAUZ" aria-label="org"></td><td><input id="flt" value="AH6243" aria-label="flt"></td><td><select id="reg" aria-label="A/C registration"><option>7T-VUA</option><option selected>7T-VUI</option><option>7T-VUJ</option><option>7T-VUK</option><option>7T-VUL</option><option>7T-VUM</option><option>7T-VUN</option><option>7T-VUO</option><option>7T-VUP</option><option>7T-VUQ</option><option>7T-VUS</option><option>7T-VUT</option><option>7T-VUV</option><option>7T-VUW</option><option>7T-VVQ</option><option>7T-VVR</option></select></td><td><input id="ver" value="Y66" aria-label="ver"></td><td><input id="crew" value="2/2" aria-label="crew"></td><td><input id="date" value="19/01/2022" aria-label="date"></td></tr></table>
+<div class="two" style="grid-template-columns:330px 1fr;gap:0">
+<table><colgroup><col style="width:220px"><col></colgroup>
+<tr><td>BASIC WEIGHT</td><td><input type="number" step="any" id="dow" value="13891" aria-label="dow"></td></tr><tr><td>Correction ±</td><td><input type="number" step="any" id="cw" value="0" aria-label="cw"></td></tr><tr><td><b>DRY OPERATING WEIGHT =</b></td><td><output id="o_dowc"></output></td></tr>
+<tr><td>FUEL</td><td><input type="number" step="any" id="tof" value="2400" aria-label="fuel"></td></tr><tr><td>Taxi Fuel −</td><td><input type="number" step="any" id="taxi" value="70" aria-label="taxi fuel"></td></tr><tr><td><b>TAKE-OFF FUEL +</b></td><td><output id="o_tofc"></output></td></tr><tr><td><b>OPERATING WEIGHT =</b></td><td><output id="o_oew"></output></td></tr><tr><td>Trip Fuel</td><td><input type="number" step="any" id="trip" value="1800" aria-label="trip"></td></tr></table>
+<table><colgroup><col style="width:215px"><col><col><col></colgroup>
+<tr><th></th><th>ZERO FUEL</th><th>TAKEOFF</th><th>LANDING</th></tr>
+<tr><td>MAXIMUM WEIGHT</td><td><input type="number" step="any" id="mz" value="21000" aria-label="maximum zero fuel weight"></td><td><input type="number" step="any" id="mt" value="23000" aria-label="maximum take-off weight"></td><td><output id="o_ml"></output></td></tr>
+<tr><td>Takeoff Fuel + / Trip Fuel +</td><td><output id="o_tof2"></output></td><td class="sh"></td><td><output id="o_trip2"></output></td></tr>
+<tr><td>ALLOWED (a, b, c)</td><td><output id="o_a"></output></td><td><output id="o_b"></output></td><td><output id="o_c"></output></td></tr>
+<tr><td>Operating Weight −</td><td class="sh"></td><td><output id="o_oew2"></output></td><td class="sh"></td></tr>
+<tr><td><b>ALLOWED TRAFFIC LOAD =</b></td><td class="sh"></td><td><output id="o_allow"></output></td><td class="sh"></td></tr></table></div>
+<div><div class="cap">Passengers and load distribution</div>
+<table><tr><th rowspan="2">DEST.</th><th colspan="4">NO. OF PASSENGERS</th><th colspan="2">B · C · M (kg)</th><th rowspan="2">TOTAL WEIGHT</th></tr><tr><th>M</th><th>F</th><th>Ch</th><th>Inf</th><th>FWD COMPT.</th><th>REAR COMPT.</th></tr>
+<tr><td><input id="d1" value="ALG" aria-label="d1"></td><td><input type="number" step="any" id="m1" value="25" aria-label="m1"></td><td><input type="number" step="any" id="f1" value="0" aria-label="f1"></td><td><input type="number" step="any" id="k1" value="0" aria-label="k1"></td><td><input type="number" step="any" id="n1" value="0" aria-label="n1"></td><td><input type="number" step="any" id="fw1" value="350" aria-label="fw1"></td><td><input type="number" step="any" id="af1" value="0" aria-label="af1"></td><td><output id="o_t1"></output></td></tr>
+<tr><td><input id="d2" value="" aria-label="d2"></td><td><input type="number" step="any" id="m2" value="0" aria-label="m2"></td><td><input type="number" step="any" id="f2" value="0" aria-label="f2"></td><td><input type="number" step="any" id="k2" value="0" aria-label="k2"></td><td><input type="number" step="any" id="n2" value="0" aria-label="n2"></td><td><input type="number" step="any" id="fw2" value="0" aria-label="fw2"></td><td><input type="number" step="any" id="af2" value="0" aria-label="af2"></td><td><output id="o_t2"></output></td></tr>
+<tr><td><b>TOTAL</b></td><td><output id="o_M"></output></td><td><output id="o_Fm"></output></td><td><output id="o_C"></output></td><td><output id="o_N"></output></td><td><output id="o_fwd"></output></td><td><output id="o_aft"></output></td><td><output id="o_bags"></output></td></tr></table></div>
+<div class="two">
+<div><table><colgroup><col style="width:62%"><col></colgroup>
+<tr><td>Passenger Weight</td><td><output id="o_paxW"></output></td></tr><tr><td><b>TOTAL TRAFFIC LOAD =</b></td><td><output id="o_load"></output></td></tr><tr><td>Dry Operating Weight +</td><td><output id="o_dowc2"></output></td></tr>
+<tr><td><b>ZERO FUEL WEIGHT</b></td><td><output id="o_zfw"></output></td></tr><tr><td>Takeoff Fuel +</td><td><output id="o_tof3"></output></td></tr><tr><td><b>TAKE-OFF WEIGHT</b></td><td><output id="o_tow"></output></td></tr><tr><td>Trip Fuel −</td><td><output id="o_trip3"></output></td></tr><tr><td><b>LANDING WEIGHT</b></td><td><output id="o_ldw"></output></td></tr></table></div>
+<div><table><colgroup><col style="width:62%"><col></colgroup><tr><th colspan="2">TRAFFIC LOAD CHECK</th></tr><tr><td>Allowed Traffic Load</td><td><output id="o_allow2"></output></td></tr><tr><td>Total Traffic Load −</td><td><output id="o_load2"></output></td></tr><tr><td><b>UNDERLOAD BEFORE LMC</b></td><td><output id="o_under"></output></td></tr></table>
+<table><tr><th colspan="3">SEATING CONDITION (0a / 0b / 0c)</th></tr><tr><td><output id="o_za"></output></td><td><output id="o_zb"></output></td><td><output id="o_zc"></output></td></tr></table>
+<table><tr><td>ZERO FUEL % MAC</td><td><output id="o_zm"></output></td></tr><tr><td>TAKEOFF % MAC</td><td><output id="o_tm"></output></td></tr></table></div></div>
+<table><tr><td>Std weights (kg): Adult</td><td><input type="number" step="any" id="wa" value="80" aria-label="wa"></td><td>Child</td><td><input type="number" step="any" id="wc" value="35" aria-label="wc"></td><td>Infant</td><td><input type="number" step="any" id="wi" value="0" aria-label="wi"></td></tr></table>
+</div>
+
+<div class="page">
+<div class="top"><div><h1>BALANCE CHART · ATR 72-600</h1>66 PAX · FEUILLE DE CENTRAGE</div><div class="train">TRAINING ONLY · NOT FOR FLIGHT</div></div>
+<table><tr><th>FLIGHT</th><th>A/C REG</th><th>DATE</th></tr><tr><td><output id="o_flt"></output></td><td><output id="o_reg"></output></td><td><output id="o_date"></output></td></tr></table>
+<svg viewBox="0 0 952 92" role="img" aria-label="Cabin zones"><g fill="none" stroke="#111"><rect x="70" y="24" width="812" height="42" rx="21"/><path d="M200 12V78M400 12V78M660 12V78M800 12V78"/></g><g text-anchor="middle"><text x="135" y="49">FWD CARGO</text><text x="300" y="49">A · 20 PAX</text><text x="530" y="49">B · 28 PAX</text><text x="730" y="49">C · 18 PAX</text><text x="841" y="49">AFT CARGO</text><text x="135" y="88">max 912 kg</text><text x="841" y="88">max 744 kg</text></g></svg>
+<table><tr><td>BASIC INDEX</td><td><input type="number" step="any" id="doi" value="-12.75" aria-label="doi"></td><td>+ CORRECTION</td><td><input type="number" step="any" id="adj" value="0" aria-label="adj"></td><td>= DRY OPERATING INDEX</td><td><output id="o_adji"></output></td></tr></table>
+<div class="bal">
+<div><table class="zt"><tr><th>ZONES</th><th>NP</th><th>WEIGHT</th></tr>
+<tr><td>CABIN A</td><td><input type="number" step="any" id="za1" value="5" aria-label="za1"></td><td><output id="o_wA"></output></td></tr><tr><td>CABIN B</td><td><input type="number" step="any" id="zb1" value="10" aria-label="zb1"></td><td><output id="o_wB"></output></td></tr><tr><td>CABIN C</td><td><input type="number" step="any" id="zc1" value="10" aria-label="zc1"></td><td><output id="o_wC"></output></td></tr>
+<tr><td>FWD CARGO</td><td class="sh"></td><td><output id="o_fwd2"></output></td></tr><tr><td>AFT CARGO</td><td class="sh"></td><td><output id="o_aft2"></output></td></tr><tr><td>FUEL</td><td class="sh"></td><td><input type="number" step="any" id="tof4" aria-label="take-off fuel"></td></tr></table><table><tr><td>ZFW %MAC</td><td><output id="o_zm2"></output></td></tr><tr><td>TOW %MAC</td><td><output id="o_tm2"></output></td></tr><tr><td><b>PITCH TRIM (UP)</b></td><td><output id="o_trim"></output></td></tr></table></div>
+<div><svg id="env" viewBox="0 0 692 760" role="img" aria-label="Balance chart"></svg><svg id="tr" viewBox="0 0 612 76"></svg></div></div>
+<table><tr><th>Prepared by (sign by hand)</th><th>Approved by (sign by hand)</th></tr><tr style="height:56px"><td></td><td></td></tr></table>
+<details><summary>Coefficients (approximate, measured from the scan. Check them against the approved manual)</summary>
+<table><tr><th>Index / pax A</th><th>B</th><th>C</th><th>Index / kg FWD</th><th>AFT</th><th>FUEL</th></tr><tr><td><input type="number" step="any" id="ia" value="-2.40" aria-label="ia"></td><td><input type="number" step="any" id="ib" value="0.577" aria-label="ib"></td><td><input type="number" step="any" id="ic" value="3.04" aria-label="ic"></td><td><input type="number" step="any" id="if" value="-0.0508" aria-label="if"></td><td><input type="number" step="any" id="ir" value="0.0648" aria-label="ir"></td><td><input type="number" step="any" id="iu" value="0.00183" aria-label="iu"></td></tr></table></details>
+</div></div></div>
+<script>
+const $=id=>document.getElementById(id),v=id=>{const x=parseFloat($(id).value);return isFinite(x)?x:0},put=(id,x)=>$('o_'+id).textContent=x;
+const ML=22350,F=(x,d=1)=>x.toFixed(d),R=x=>Math.round(x).toString();
+const ENV=[[-27.9,12000],[-29.6,12750],[-25.5,15000],[-30.8,18000],[-15.7,23000],[40.5,23000],[22.3,12000]];
+const inside=(p,x,y)=>{let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[c,d]=p[j];if((b>y)!=(d>y)&&x<(c-a)*(y-b)/(d-b)+a)r=!r}return r};
+const K=0.00015353,mac=(i,w)=>25+i/(w*K),idx=(m,w)=>(m-25)*w*K;
+const trimOf=m=>m<14||m>35.9?null:2.5*(35.9-m)/21.9;
+function calc(){
+ const MZ=v('mz'),MT=v('mt'),M=v('m1')+v('m2'),Fm=v('f1')+v('f2'),C=v('k1')+v('k2'),N=v('n1')+v('n2'),fwd=v('fw1')+v('fw2'),aft=v('af1')+v('af2');
+ const bags=fwd+aft,paxW=(M+Fm)*v('wa')+C*v('wc')+N*v('wi'),dowc=v('dow')+v('cw'),fuel=v('tof'),tof=fuel-v('taxi'),trip=v('trip'),oew=dowc+tof,load=paxW+bags;
+ const zfw=dowc+load,tow=zfw+tof,ldw=tow-trip,a=MZ+tof,b=MT,c=ML+trip,allow=Math.min(a,b,c)-oew;
+ const adji=v('doi')+v('adj'),k=v('wa')/80;
+ const d=[v('za1')*v('ia')*k,v('zb1')*v('ib')*k,v('zc1')*v('ic')*k,fwd*v('if'),aft*v('ir')];
+ const path=[adji];d.forEach(x=>path.push(path[path.length-1]+x));
+ const zi=path[5],ti=zi+fuel*v('iu'),li=zi+(tof-trip)*v('iu');
+ return{MZ,MT,fuel,M,Fm,C,N,fwd,aft,bags,paxW,dowc,tof,trip,oew,load,zfw,tow,ldw,a,b,c,allow,under:allow-load,adji,path,zi,ti,li,zm:mac(zi,zfw),tm:mac(ti,tow)}}
+const L=(a,b,c,d,s='#bbb',w=1,x='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}" ${x}/>`,T=(x,y,t,s='')=>`<text x="${x}" y="${y}" text-anchor="middle" style="${s}">${t}</text>`;
+function charts(r){
+ const H=240,x=i=>394+i*5.8,y=w=>H+490-(w-12000)*(450/12000);
+ let h='';for(let i=-60;i<=50;i+=10)h+=T(x(i),12,i)+L(x(i),16,x(i),22,'#333');
+ ['A ◀','B ▶','C ▶','FWD ◀','AFT ▶','FUEL ▶'].forEach((n,j)=>{const top=22+j*30,dir=[-1,1,1,-1,1,1][j];h+=L(0,top,692,top,'#333')+L(0,top+30,692,top+30,'#333');for(let q=20;q<680;q+=22)h+=L(q-dir*8,top,q+dir*8,top+30,'#ccc');h+=`<text x="4" y="${top+19}" style="font-weight:700">${n}</text>`});
+ for(let w=12;w<=23;w++)h+=L(36,y(w*1000),692,y(w*1000),'#ccc')+`<text x="6" y="${y(w*1000)+4}">${w}t</text>`;
+ for(let m=9;m<=37;m+=2){const x1=x(idx(m,12000)),x2=x(idx(m,23000));if(x2>36&&x2<680)h+=L(x1,y(12000),x2,y(23000),'#ddd')+T(x(idx(m,23700)),H+18,m)}
+ h+=`<text x="4" y="${H+18}">%MAC</text>`;for(let i=-60;i<=50;i+=10)h+=T(x(i),H+508,i);
+ h+=`<polygon points="${ENV.map(([i,w])=>x(i)+','+y(w)).join(' ')}" fill="none" stroke="#111" stroke-width="2"/>`;
+ h+=L(x(-27),y(r.MZ),x(37.5),y(r.MZ),'#333',1.5)+(r.MT<23000?L(x(-16),y(r.MT),x(39.8),y(r.MT),'#333',1.5):'')+L(x(-18),y(ML),x(39.8),y(ML),'#333',1.5)+T(x(8),y(r.MZ)+15,'MZFW '+R(r.MZ))+T(x(8),y(ML)+13,'MLW 22350')+T(x(8),y(r.MT)-4,'MTOW '+R(r.MT));
+ // blue: DOI -> cabins -> cargo, then straight down to the ZFW point
+ let p=`${x(r.path[0])},22`;for(let j=1;j<r.path.length;j++){const m=22+(j-1)*30+15;p+=` ${x(r.path[j-1])},${m} ${x(r.path[j])},${m}`}
+ p+=` ${x(r.zi)},${y(r.zfw)}`;
+ // red: leaves the blue line in the FUEL row, then straight down to the TOW point
+ const fm=22+5*30+15,q=`${x(r.zi)},${fm} ${x(r.ti)},${fm} ${x(r.ti)},${y(r.tow)}`;
+ for(const[t,i,w,c,line]of[['ZFW',r.zi,r.zfw,'#0b4fb3',p],['TOW',r.ti,r.tow,'#b00020',q]])h+=`<polyline points="${line}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`+L(36,y(w),x(i),y(w),c,2)+`<circle cx="${x(i)}" cy="${y(w)}" r="5" fill="${c}"/><text x="44" y="${y(w)-4}" style="font-weight:700;fill:${c}">${t} ${R(w)} KG</text>`;
+ $('env').innerHTML=h;
+ const s=m=>40+(m-14)*24;h=L(s(14),32,s(35.9),32,'#111',1.5)+`<text x="0" y="14" style="font-weight:700">% MAC</text><text x="0" y="74" style="font-weight:700">PITCH TRIM (UP)</text>`;
+ for(let m=15;m<=35;m++)h+=L(s(m),m%5?26:20,s(m),32,'#111')+(m%5?'':T(s(m),14,m));
+ for(const t of [2.5,2,1.5,1,.5,0]){const m=35.9-t*21.9/2.5;h+=L(s(m),32,s(m),40,'#111')+T(s(m),54,t)}
+ const t=trimOf(r.tm);if(t!==null)h+=`<path d="M${s(r.tm)} 32l-7 -16h14z" fill="#b00020"/>`;
+ $('tr').innerHTML=h}
+function render(){
+ const r=calc(),e=[],z=[v('za1'),v('zb1'),v('zc1')],seated=z[0]+z[1]+z[2],pax=r.M+r.Fm+r.C;
+ if(!v('dow')||!$('doi').value)e.push('Enter the basic weight and basic index of this aircraft');
+ [20,28,18].forEach((n,i)=>{if(z[i]>n)e.push(`Cabin ${'ABC'[i]}: more than ${n} seats`)});
+ if(seated!=pax)e.push(`Cabin zones hold ${seated} passengers but page 1 has ${pax}`);
+ if(r.fwd>912)e.push('FWD cargo over 912 kg');if(r.aft>744)e.push('AFT cargo over 744 kg');
+ if([...document.querySelectorAll('input[type=number]')].some(x=>+x.value<0&&!['cw','adj','doi','ia','if'].includes(x.id)))e.push('A box has a negative value');
+ if(r.fuel>5000)e.push('Fuel over tank capacity');if(r.trip>r.tof)e.push('Trip fuel is more than take-off fuel');
+ if(r.zfw>r.MZ)e.push('ZFW over maximum');if(r.tow>r.MT)e.push('TOW over maximum');if(r.ldw>ML)e.push('Landing weight over maximum');
+ if(!inside(ENV,r.zi,r.zfw))e.push('ZFW centre of gravity out of envelope');if(!inside(ENV,r.ti,r.tow))e.push('TOW centre of gravity out of envelope');if(!inside(ENV,r.li,r.ldw))e.push('Landing centre of gravity out of envelope');
+ $('status').className=e.length?'bad':'ok';$('status').textContent=e.length?'CHECK: '+e.join(' | '):'✓ WITHIN LIMITS (with the current coefficients)';
+ const t=trimOf(r.tm),o={dowc:r.dowc,oew:r.oew,tofc:r.tof,ml:ML,tof2:r.tof,trip2:r.trip,a:r.a,b:r.b,c:r.c,oew2:r.oew,allow:r.allow,t1:v('fw1')+v('af1'),t2:v('fw2')+v('af2'),M:r.M,Fm:r.Fm,C:r.C,N:r.N,fwd:r.fwd,aft:r.aft,bags:r.bags,paxW:r.paxW,load:r.load,dowc2:r.dowc,zfw:r.zfw,tof3:r.tof,tow:r.tow,trip3:r.trip,ldw:r.ldw,allow2:r.allow,load2:r.load,under:r.under,za:z[0],zb:z[1],zc:z[2],zm:F(r.zm),tm:F(r.tm),zm2:F(r.zm),tm2:F(r.tm),trim:t===null?'—':F(t),adji:F(r.adji,2),wA:z[0]*v('wa'),wB:z[1]*v('wa'),wC:z[2]*v('wa'),fwd2:r.fwd,aft2:r.aft,flt:$('flt').value,reg:$('reg').value,date:$('date').value};
+ if(document.activeElement!==$('tof4'))$('tof4').value=$('tof').value;
+ for(const k in o)put(k,o[k]);charts(r);window.last=r;save()}
+const fields=()=>[...document.querySelectorAll('input')].filter(x=>x.id!='reg'&&x.id!='tof4');
+let current='7T-VUI';
+function save(){try{localStorage.setItem('atr:'+current,JSON.stringify(Object.fromEntries(fields().map(x=>[x.id,x.value]))));localStorage.setItem('atr-last',current);$('sm').textContent='Saved: '+current}catch(_){$('sm').textContent='Saving is not available in this browser.'}}
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}};
+const example=Object.fromEntries(fields().map(x=>[x.id,x.value]));
+const blank=['adr','org','flt','crew','date','d1','d2'],zero=['tof','trip','m1','f1','k1','n1','m2','f2','k2','n2','fw1','fw2','af1','af2','za1','zb1','zc1','np'];
+function load(reg){
+ reg=reg.trim().toUpperCase();if(!reg)return;current=reg;$('reg').value=reg;$('om').textContent='';
+ let s=read('atr:'+reg)||(reg=='7T-VUI'?example:null);
+ if(!s){s={...example};blank.forEach(i=>s[i]='');zero.forEach(i=>s[i]=0);['dow','doi','cw','adj'].forEach(i=>s[i]='')}
+ for(const x of fields())if(x.id in s)x.value=s[x.id];render()}
+function seat(){
+ const n=v('np');if(n<0||n>66||n%1){$('om').textContent='Passengers must be a whole number from 0 to 66';return}
+ $('m1').value=n;['f1','k1','m2','f2','k2'].forEach(i=>$(i).value=0);
+ let best=null;for(let a=0;a<=20;a++)for(let b=0;b<=28;b++){const c=n-a-b;if(c<0||c>18)continue;$('za1').value=a;$('zb1').value=b;$('zc1').value=c;const r=calc();const sc=Math.abs(r.tm-v('tg'))+Math.abs(a/20-c/18)*.01;if(!best||sc<best[0])best=[sc,a,b,c,r.tm]}
+ $('za1').value=best[1];$('zb1').value=best[2];$('zc1').value=best[3];render();
+ $('om').textContent=`A ${best[1]} · B ${best[2]} · C ${best[3]} → TOW ${F(best[4])}% MAC`+(Math.abs(best[4]-v('tg'))>.3?' (closest possible)':'')}
+document.addEventListener('input',e=>{if(e.target.id=='tof4')$('tof').value=e.target.value;if(e.target.id!='reg')render()});
+$('reg').addEventListener('change',e=>load(e.target.value));
+$('opt').onclick=seat;$('clr').onclick=()=>{blank.forEach(i=>$(i).value='');zero.forEach(i=>$(i).value=0);$('om').textContent='';render()};
+let last=null;try{last=localStorage.getItem('atr-last')}catch(_){}
+load([...$('reg').options].some(o=>o.value===last)?last:'7T-VUI');
+</script>
+<script>document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{document.body.className=b.dataset.p;window.print()});addEventListener('afterprint',()=>document.body.className='')</script></body></html>

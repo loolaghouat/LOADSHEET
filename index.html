@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choix de l’avion | ATR - B737</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#eaf2ff;
+ background:radial-gradient(ellipse at 50% -10%,#1d4a80 0%,#0b1d38 45%,#050c1a 100%) #050c1a;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px}
+header{text-align:center;margin-bottom:44px}
+header .doc{font-size:clamp(40px,8vw,72px);font-weight:900;letter-spacing:6px;margin-bottom:10px}
+header h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+header p{margin-top:8px;color:#9db4d6;font-size:18px}
+header hr{width:90px;height:4px;border:0;border-radius:4px;margin:18px auto 0;background:linear-gradient(90deg,#22d3ee,#f5b942)}
+main{width:100%;max-width:1040px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.card{--c:#22d3ee;display:block;text-decoration:none;color:inherit;border-radius:24px;overflow:hidden;
+ background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.4);
+ transition:transform .35s,border-color .35s,box-shadow .35s}
+.card.b737{--c:#f5b942}
+.card:hover,.card:focus-visible{transform:translateY(-10px);border-color:var(--c);outline:none;
+ box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 40px color-mix(in srgb,var(--c) 35%,transparent)}
+.sky{aspect-ratio:16/9;overflow:hidden;background:#163b68}
+.sky img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover img,.card:focus-visible img{transform:scale(1.07)}
+.info{padding:26px 24px 30px;text-align:center}
+h2{font-size:42px;font-weight:800;letter-spacing:2px;color:var(--c)}
+.name{font-size:19px;font-weight:700;margin-top:4px}
+.desc{color:#9db4d6;margin-top:6px}
+.btn{display:inline-flex;gap:10px;align-items:center;margin-top:22px;padding:14px 46px;border-radius:50px;
+ background:var(--c);color:#07142a;font-size:19px;font-weight:800}
+.btn i{font-style:normal;transition:transform .3s}
+.card:hover .btn i{transform:translateX(6px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="doc">LOADSHEET</div>
+  <h1>Choisissez l’avion</h1>
+  <p>Cliquez sur un avion pour ouvrir son fichier</p>
+  <hr>
+</header>
+<main>
+<a class="card atr" href="ATR.HTML">
+  <div class="sky"><img src="https://airalgeriecargo.dz/storage/2022/01/ATR.jpg" alt="Avion ATR" referrerpolicy="no-referrer"></div>
+  <div class="info">
+    <h2>ATR</h2>
+    <p class="name">Avion ATR</p>
+    <p class="desc">Avion régional bimoteur à hélices</p>
+    <span class="btn">Ouvrir <bdi>ATR</bdi> <i>→</i></span>
+  </div>
+</a>
+<a class="card b737" href="B737.HTML">
+  <div class="sky"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2pKwEEp4iGJachvyC43Ck_4cBAQiwCX2XmSFHG9ZV2g&amp;s=10" alt="Avion Boeing 737" referrerpolicy="no-referrer"></div>
+  <div class="info">
+    <h2>B737</h2>
+    <p class="name">Avion Boeing 737</p>
+    <p class="desc">Biréacteur monocouloir</p>
+    <span class="btn">Ouvrir <bdi>B737</bdi> <i>→</i></span>
+  </div>
+</a>
+</main>
+</body>
+</html>
