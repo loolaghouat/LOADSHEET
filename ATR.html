@@ -27,7 +27,7 @@ body.only1 .page:nth-of-type(2),body.only2 .page:nth-of-type(1){display:none}bod
 </style>
 <div class="wrap">
 <div class="bar"><b>YELLOW = you type. BLUE = calculated.</b> Example values come from your ATR sheet.
-<div>Seat by passenger count: passengers <input type="number" step="any" id="np" value="25" aria-label="np"> target TOW %MAC <input type="number" step="any" id="tg" value="25" aria-label="tg"> <button id="opt">SEAT PASSENGERS</button> <button id="clr">CLEAR FLIGHT</button> <span id="om" aria-live="polite"></span></div>
+<div>Seat by passenger count: passengers <input type="number" step="any" id="np" value="25" aria-label="np"> target TOW %MAC <input type="number" step="any" id="tg" value="25" aria-label="tg"> <button id="opt">SEAT PASSENGERS</button> <button id="clr">CLEAR FLIGHT</button> <button id="ex">LOAD AH6071 · 13DEC26</button> <span id="om" aria-live="polite"></span></div>
 <div>Each A/C REG keeps its own form on this device. <span id="sm"></span></div>
 <div><button data-p="only1">PRINT / PDF · PAGE 1</button> <button data-p="only2">PRINT / PDF · PAGE 2</button> <button data-p="">PRINT / PDF · BOTH PAGES</button></div>
 <div id="status" aria-live="polite"></div></div>
@@ -58,19 +58,19 @@ body.only1 .page:nth-of-type(2),body.only2 .page:nth-of-type(1){display:none}bod
 <tr><td><b>ZERO FUEL WEIGHT</b></td><td><output id="o_zfw"></output></td></tr><tr><td>Takeoff Fuel +</td><td><output id="o_tof3"></output></td></tr><tr><td><b>TAKE-OFF WEIGHT</b></td><td><output id="o_tow"></output></td></tr><tr><td>Trip Fuel −</td><td><output id="o_trip3"></output></td></tr><tr><td><b>LANDING WEIGHT</b></td><td><output id="o_ldw"></output></td></tr></table></div>
 <div><table><colgroup><col style="width:62%"><col></colgroup><tr><th colspan="2">TRAFFIC LOAD CHECK</th></tr><tr><td>Allowed Traffic Load</td><td><output id="o_allow2"></output></td></tr><tr><td>Total Traffic Load −</td><td><output id="o_load2"></output></td></tr><tr><td><b>UNDERLOAD BEFORE LMC</b></td><td><output id="o_under"></output></td></tr></table>
 <table><tr><th colspan="3">SEATING CONDITION (0a / 0b / 0c)</th></tr><tr><td><output id="o_za"></output></td><td><output id="o_zb"></output></td><td><output id="o_zc"></output></td></tr></table>
-<table><tr><td>ZERO FUEL % MAC</td><td><output id="o_zm"></output></td></tr><tr><td>TAKEOFF % MAC</td><td><output id="o_tm"></output></td></tr></table></div></div>
+<table><tr><td>ZERO FUEL % MAC</td><td><output id="o_zm"></output></td></tr><tr><td>TAKEOFF % MAC</td><td><output id="o_tm"></output></td></tr><tr><td>LANDING % MAC</td><td><output id="o_lm"></output></td></tr></table></div></div>
 <table><tr><td>Std weights (kg): Adult</td><td><input type="number" step="any" id="wa" value="80" aria-label="wa"></td><td>Child</td><td><input type="number" step="any" id="wc" value="35" aria-label="wc"></td><td>Infant</td><td><input type="number" step="any" id="wi" value="0" aria-label="wi"></td></tr></table>
 </div>
 
 <div class="page">
-<div class="top"><div><h1>BALANCE CHART · ATR 72-600</h1>66 PAX · FEUILLE DE CENTRAGE</div><div class="train">TRAINING ONLY · NOT FOR FLIGHT</div></div>
+<div class="top"><div><h1>BALANCE CHART · ATR 72-600</h1><span id="o_seats">66</span> PAX · FEUILLE DE CENTRAGE</div><div class="train">TRAINING ONLY · NOT FOR FLIGHT</div></div>
 <table><tr><th>FLIGHT</th><th>A/C REG</th><th>DATE</th></tr><tr><td><output id="o_flt"></output></td><td><output id="o_reg"></output></td><td><output id="o_date"></output></td></tr></table>
-<svg viewBox="0 0 952 92" role="img" aria-label="Cabin zones"><g fill="none" stroke="#111"><rect x="70" y="24" width="812" height="42" rx="21"/><path d="M200 12V78M400 12V78M660 12V78M800 12V78"/></g><g text-anchor="middle"><text x="135" y="49">FWD CARGO</text><text x="300" y="49">A · 20 PAX</text><text x="530" y="49">B · 28 PAX</text><text x="730" y="49">C · 18 PAX</text><text x="841" y="49">AFT CARGO</text><text x="135" y="88">max 912 kg</text><text x="841" y="88">max 744 kg</text></g></svg>
+<svg viewBox="0 0 952 92" role="img" aria-label="Cabin zones"><g fill="none" stroke="#111"><rect x="70" y="24" width="812" height="42" rx="21"/><path d="M200 12V78M400 12V78M660 12V78M800 12V78"/></g><g text-anchor="middle"><text x="135" y="49">FWD CARGO</text><text x="300" y="49">A · 20 PAX</text><text x="530" y="49">B · 28 PAX</text><text x="730" y="49">C · <tspan id="o_capc">18</tspan> PAX</text><text x="841" y="49">AFT CARGO</text><text x="135" y="88">max 912 kg</text><text x="841" y="88">max 744 kg</text></g></svg>
 <table><tr><td>BASIC INDEX</td><td><input type="number" step="any" id="doi" value="-12.75" aria-label="doi"></td><td>+ CORRECTION</td><td><input type="number" step="any" id="adj" value="0" aria-label="adj"></td><td>= DRY OPERATING INDEX</td><td><output id="o_adji"></output></td></tr></table>
 <div class="bal">
 <div><table class="zt"><tr><th>ZONES</th><th>NP</th><th>WEIGHT</th></tr>
 <tr><td>CABIN A</td><td><input type="number" step="any" id="za1" value="5" aria-label="za1"></td><td><output id="o_wA"></output></td></tr><tr><td>CABIN B</td><td><input type="number" step="any" id="zb1" value="10" aria-label="zb1"></td><td><output id="o_wB"></output></td></tr><tr><td>CABIN C</td><td><input type="number" step="any" id="zc1" value="10" aria-label="zc1"></td><td><output id="o_wC"></output></td></tr>
-<tr><td>FWD CARGO</td><td class="sh"></td><td><output id="o_fwd2"></output></td></tr><tr><td>AFT CARGO</td><td class="sh"></td><td><output id="o_aft2"></output></td></tr><tr><td>FUEL</td><td class="sh"></td><td><input type="number" step="any" id="tof4" aria-label="take-off fuel"></td></tr></table><table><tr><td>ZFW %MAC</td><td><output id="o_zm2"></output></td></tr><tr><td>TOW %MAC</td><td><output id="o_tm2"></output></td></tr><tr><td><b>PITCH TRIM (UP)</b></td><td><output id="o_trim"></output></td></tr></table></div>
+<tr><td>FWD CARGO</td><td class="sh"></td><td><output id="o_fwd2"></output></td></tr><tr><td>AFT CARGO</td><td class="sh"></td><td><output id="o_aft2"></output></td></tr><tr><td>FUEL</td><td class="sh"></td><td><input type="number" step="any" id="tof4" aria-label="take-off fuel"></td></tr></table><table><tr><td>ZFW %MAC</td><td><output id="o_zm2"></output></td></tr><tr><td>TOW %MAC</td><td><output id="o_tm2"></output></td></tr><tr><td>LAW %MAC</td><td><output id="o_lm2"></output></td></tr><tr><td>LIZFW</td><td><output id="o_lizf"></output></td></tr><tr><td>LITOW</td><td><output id="o_litow"></output></td></tr><tr><td>LILAW</td><td><output id="o_lilaw"></output></td></tr><tr><td><b>PITCH TRIM (UP)</b></td><td><output id="o_trim"></output></td></tr></table></div>
 <div><svg id="env" viewBox="0 0 692 760" role="img" aria-label="Balance chart"></svg><svg id="tr" viewBox="0 0 612 76"></svg></div></div>
 <table><tr><th>Prepared by (sign by hand)</th><th>Approved by (sign by hand)</th></tr><tr style="height:56px"><td></td><td></td></tr></table>
 <details><summary>Coefficients (approximate, measured from the scan. Check them against the approved manual)</summary>
@@ -80,6 +80,7 @@ body.only1 .page:nth-of-type(2),body.only2 .page:nth-of-type(1){display:none}bod
 const $=id=>document.getElementById(id),v=id=>{const x=parseFloat($(id).value);return isFinite(x)?x:0},put=(id,x)=>$('o_'+id).textContent=x;
 const ML=22350,F=(x,d=1)=>x.toFixed(d),R=x=>Math.round(x).toString();
 const ENV=[[-27.9,12000],[-29.6,12750],[-25.5,15000],[-30.8,18000],[-15.7,23000],[40.5,23000],[22.3,12000]];
+const caps=()=>/72/.test($('ver').value)?[20,28,24]:[20,28,18];
 const inside=(p,x,y)=>{let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[c,d]=p[j];if((b>y)!=(d>y)&&x<(c-a)*(y-b)/(d-b)+a)r=!r}return r};
 const K=0.00015353,mac=(i,w)=>25+i/(w*K),idx=(m,w)=>(m-25)*w*K;
 const trimOf=m=>m<14||m>35.9?null:2.5*(35.9-m)/21.9;
@@ -90,8 +91,8 @@ function calc(){
  const adji=v('doi')+v('adj'),k=v('wa')/80;
  const d=[v('za1')*v('ia')*k,v('zb1')*v('ib')*k,v('zc1')*v('ic')*k,fwd*v('if'),aft*v('ir')];
  const path=[adji];d.forEach(x=>path.push(path[path.length-1]+x));
- const zi=path[5],ti=zi+fuel*v('iu'),li=zi+(tof-trip)*v('iu');
- return{MZ,MT,fuel,M,Fm,C,N,fwd,aft,bags,paxW,dowc,tof,trip,oew,load,zfw,tow,ldw,a,b,c,allow,under:allow-load,adji,path,zi,ti,li,zm:mac(zi,zfw),tm:mac(ti,tow)}}
+ const zi=path[5],ti=zi+tof*v('iu'),li=zi+(tof-trip)*v('iu');
+ return{MZ,MT,fuel,M,Fm,C,N,fwd,aft,bags,paxW,dowc,tof,trip,oew,load,zfw,tow,ldw,a,b,c,allow,under:allow-load,adji,path,zi,ti,li,zm:mac(zi,zfw),tm:mac(ti,tow),lm:mac(li,ldw)}}
 const L=(a,b,c,d,s='#bbb',w=1,x='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}" ${x}/>`,T=(x,y,t,s='')=>`<text x="${x}" y="${y}" text-anchor="middle" style="${s}">${t}</text>`;
 function charts(r){
  const H=240,x=i=>394+i*5.8,y=w=>H+490-(w-12000)*(450/12000);
@@ -117,7 +118,7 @@ function charts(r){
 function render(){
  const r=calc(),e=[],z=[v('za1'),v('zb1'),v('zc1')],seated=z[0]+z[1]+z[2],pax=r.M+r.Fm+r.C;
  if(!v('dow')||!$('doi').value)e.push('Enter the basic weight and basic index of this aircraft');
- [20,28,18].forEach((n,i)=>{if(z[i]>n)e.push(`Cabin ${'ABC'[i]}: more than ${n} seats`)});
+ caps().forEach((n,i)=>{if(z[i]>n)e.push(`Cabin ${'ABC'[i]}: more than ${n} seats`)});
  if(seated!=pax)e.push(`Cabin zones hold ${seated} passengers but page 1 has ${pax}`);
  if(r.fwd>912)e.push('FWD cargo over 912 kg');if(r.aft>744)e.push('AFT cargo over 744 kg');
  if([...document.querySelectorAll('input[type=number]')].some(x=>+x.value<0&&!['cw','adj','doi','ia','if'].includes(x.id)))e.push('A box has a negative value');
@@ -125,8 +126,9 @@ function render(){
  if(r.zfw>r.MZ)e.push('ZFW over maximum');if(r.tow>r.MT)e.push('TOW over maximum');if(r.ldw>ML)e.push('Landing weight over maximum');
  if(!inside(ENV,r.zi,r.zfw))e.push('ZFW centre of gravity out of envelope');if(!inside(ENV,r.ti,r.tow))e.push('TOW centre of gravity out of envelope');if(!inside(ENV,r.li,r.ldw))e.push('Landing centre of gravity out of envelope');
  $('status').className=e.length?'bad':'ok';$('status').textContent=e.length?'CHECK: '+e.join(' | '):'✓ WITHIN LIMITS (with the current coefficients)';
- const t=trimOf(r.tm),o={dowc:r.dowc,oew:r.oew,tofc:r.tof,ml:ML,tof2:r.tof,trip2:r.trip,a:r.a,b:r.b,c:r.c,oew2:r.oew,allow:r.allow,t1:v('fw1')+v('af1'),t2:v('fw2')+v('af2'),M:r.M,Fm:r.Fm,C:r.C,N:r.N,fwd:r.fwd,aft:r.aft,bags:r.bags,paxW:r.paxW,load:r.load,dowc2:r.dowc,zfw:r.zfw,tof3:r.tof,tow:r.tow,trip3:r.trip,ldw:r.ldw,allow2:r.allow,load2:r.load,under:r.under,za:z[0],zb:z[1],zc:z[2],zm:F(r.zm),tm:F(r.tm),zm2:F(r.zm),tm2:F(r.tm),trim:t===null?'—':F(t),adji:F(r.adji,2),wA:z[0]*v('wa'),wB:z[1]*v('wa'),wC:z[2]*v('wa'),fwd2:r.fwd,aft2:r.aft,flt:$('flt').value,reg:$('reg').value,date:$('date').value};
+ const t=trimOf(r.tm),o={dowc:r.dowc,oew:r.oew,tofc:r.tof,ml:ML,tof2:r.tof,trip2:r.trip,a:r.a,b:r.b,c:r.c,oew2:r.oew,allow:r.allow,t1:v('fw1')+v('af1'),t2:v('fw2')+v('af2'),M:r.M,Fm:r.Fm,C:r.C,N:r.N,fwd:r.fwd,aft:r.aft,bags:r.bags,paxW:r.paxW,load:r.load,dowc2:r.dowc,zfw:r.zfw,tof3:r.tof,tow:r.tow,trip3:r.trip,ldw:r.ldw,allow2:r.allow,load2:r.load,under:r.under,za:z[0],zb:z[1],zc:z[2],zm:F(r.zm),tm:F(r.tm),zm2:F(r.zm),tm2:F(r.tm),lm:F(r.lm),lm2:F(r.lm),lizf:F(r.zi),litow:F(r.ti),lilaw:F(r.li),trim:t===null?'—':F(t),adji:F(r.adji,2),wA:z[0]*v('wa'),wB:z[1]*v('wa'),wC:z[2]*v('wa'),fwd2:r.fwd,aft2:r.aft,flt:$('flt').value,reg:$('reg').value,date:$('date').value};
  if(document.activeElement!==$('tof4'))$('tof4').value=$('tof').value;
+ o.capc=caps()[2];o.seats=48+caps()[2];
  for(const k in o)put(k,o[k]);charts(r);window.last=r;save()}
 const fields=()=>[...document.querySelectorAll('input')].filter(x=>x.id!='reg'&&x.id!='tof4');
 let current='7T-VUI';
@@ -140,15 +142,18 @@ function load(reg){
  if(!s){s={...example};blank.forEach(i=>s[i]='');zero.forEach(i=>s[i]=0);['dow','doi','cw','adj'].forEach(i=>s[i]='')}
  for(const x of fields())if(x.id in s)x.value=s[x.id];render()}
 function seat(){
- const n=v('np');if(n<0||n>66||n%1){$('om').textContent='Passengers must be a whole number from 0 to 66';return}
+ const n=v('np'),[ca,cb,cc]=caps(),max=ca+cb+cc;if(n<0||n>max||n%1){$('om').textContent='Passengers must be a whole number from 0 to '+max;return}
  $('m1').value=n;['f1','k1','m2','f2','k2'].forEach(i=>$(i).value=0);
- let best=null;for(let a=0;a<=20;a++)for(let b=0;b<=28;b++){const c=n-a-b;if(c<0||c>18)continue;$('za1').value=a;$('zb1').value=b;$('zc1').value=c;const r=calc();const sc=Math.abs(r.tm-v('tg'))+Math.abs(a/20-c/18)*.01;if(!best||sc<best[0])best=[sc,a,b,c,r.tm]}
+ let best=null;for(let a=0;a<=ca;a++)for(let b=0;b<=cb;b++){const c=n-a-b;if(c<0||c>cc)continue;$('za1').value=a;$('zb1').value=b;$('zc1').value=c;const r=calc();const sc=Math.abs(r.tm-v('tg'))+Math.abs(a/ca-c/cc)*.01;if(!best||sc<best[0])best=[sc,a,b,c,r.tm]}
  $('za1').value=best[1];$('zb1').value=best[2];$('zc1').value=best[3];render();
  $('om').textContent=`A ${best[1]} · B ${best[2]} · C ${best[3]} → TOW ${F(best[4])}% MAC`+(Math.abs(best[4]-v('tg'))>.3?' (closest possible)':'')}
 document.addEventListener('input',e=>{if(e.target.id=='tof4')$('tof').value=e.target.value;if(e.target.id!='reg')render()});
 $('reg').addEventListener('change',e=>load(e.target.value));
 $('opt').onclick=seat;$('clr').onclick=()=>{blank.forEach(i=>$(i).value='');zero.forEach(i=>$(i).value=0);$('om').textContent='';render()};
+const AH6071={adr:'',org:'LOO',flt:'AH6071',ver:'72Y',crew:'2/2',date:'13DEC26',dow:13626,cw:0,fuel:0,tof:2200,taxi:70,trip:700,mz:21000,mt:23000,d1:'ALG',m1:23,f1:29,k1:3,n1:1,fw1:393,af1:161,d2:'',m2:0,f2:0,k2:0,n2:0,fw2:0,af2:0,wa:80,wc:35,wi:10,doi:-17.8,adj:0,za1:18,zb1:18,zc1:19,np:55};
+const ex=()=>{load('7T-VUA');for(const x of fields())if(x.id in AH6071)x.value=AH6071[x.id];$('om').textContent='';render()};
+$('ex').onclick=()=>{if(confirm('Replace the saved 7T-VUA data with flight AH6071?'))ex()};
 let last=null;try{last=localStorage.getItem('atr-last')}catch(_){}
-load([...$('reg').options].some(o=>o.value===last)?last:'7T-VUI');
+if([...$('reg').options].some(o=>o.value===last))load(last);else ex();
 </script>
 <script>document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{document.body.className=b.dataset.p;window.print()});addEventListener('afterprint',()=>document.body.className='')</script></body></html>
